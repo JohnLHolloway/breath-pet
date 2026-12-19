@@ -8,6 +8,18 @@ A pocket party aquarium for the **LILYGO T-Display-S3**. Pick a nickname, adopt 
 
 **MQ-3 readings produce fictional game levels, not BAC or an estimate of intoxication.** A cup-vapor test works for setup without drinking. Clothes and rewards do not depend on getting a higher reading.
 
+[How I built Breath Pet](https://www.johnholloway.us/posts/breath-pet.html) · [Build and upload](#build-and-upload) · [Screen gallery](docs/screenshots/README.md)
+
+## Try it without a sensor
+
+Once you've [flashed the board](#build-and-upload), hold the lower button for 1.2 seconds to open the evening menu. Choose **Change input mode → DEMO**. Tap the upper button to move and the lower one to select.
+
+Add a pet and choose **Wake / feed**. Pick 0, 25, 50 or 85 to see the same countdown and reaction you'd get with a sensor. The board goes back to LIVE on reboot, but the pet and its history stay saved. Demo entries are marked DEMO.
+
+| Pick a simulated reading | Play bubble catch instead |
+| --- | --- |
+| ![DEMO input selection](docs/screenshots/demo.png) | ![Bubble catch game](docs/screenshots/bubble-catch.png) |
+
 ## Start playing
 
 1. Hold the board landscape with **USB and the two front buttons on the left**.
@@ -38,6 +50,8 @@ See the [gameplay guide](docs/GAMEPLAY.md) for reactions, rewards, persistence a
 
 Use the module's **5 V supply, common ground, and AO through an equal-resistance voltage divider to GPIO1**. Eight 2 kΩ resistors make two 8 kΩ chains. Leave DO disconnected. Do not connect a 5 V output directly to the ESP32.
 
+**Check the divider with a meter before connecting GPIO1.** The full countdown and capture were tested with simulated input. A complete physical cup test with that timing is still pending.
+
 Follow the [wiring diagram and meter checks](MQ3_WIRING.md) before connecting the ADC input. **MQ-3 setup** retains the millivolt trace for diagnostics; normal play shows game levels and a response bar. Response settings adjust game sensitivity, not BAC calibration. Normal firmware boots in LIVE mode; Menu > Change input mode enables DEMO for the current boot.
 
 ## Build and upload
@@ -59,4 +73,4 @@ The helper creates a local Python environment and installs development tools. Re
 
 The gallery contains **actual 320 × 170 framebuffers exported by the ESP32**, using fictional pets and synthetic sensor inputs in isolated test firmware. TEST means test firmware, not a real person's reading. They are not photographs or a physical panel readback. The gallery includes a reproducible capture tool and a hash manifest.
 
-Original code is MIT licensed. TFT_eSPI 2.5.43, TouchLib, the board definition and display initialization come from [LILYGO's T-Display-S3 repository](https://github.com/Xinyuan-LilyGO/T-Display-S3), commit `ec889e789b3cf093412689a143f7f37b42b56af7`; vendor licenses remain in `lib/`. LILYGO provides [factory firmware](https://github.com/Xinyuan-LilyGO/T-Display-S3/tree/main/firmware). No factory flash dump or private player readings are included.
+Original code is [MIT licensed](LICENSE). TFT_eSPI 2.5.43, TouchLib, the board definition and display initialization come from [LILYGO's T-Display-S3 repository](https://github.com/Xinyuan-LilyGO/T-Display-S3), commit `ec889e789b3cf093412689a143f7f37b42b56af7`; vendor licenses remain in `lib/`. LILYGO provides [factory firmware](https://github.com/Xinyuan-LilyGO/T-Display-S3/tree/main/firmware). No factory flash dump or private player readings are included.
